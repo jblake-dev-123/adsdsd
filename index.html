@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#17192f" />
+    <title>Low Tide — Port Azure</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151a2d'/%3E%3Cpath fill='%23ffb435' d='M4 17a12 12 0 0 1 24 0Z'/%3E%3Cpath stroke='%23ff6559' stroke-width='3' d='M5 21h22M9 26h14'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/ui.css" />
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Port Azure, a third-person voxel city. Press Escape for game controls."
+    ></canvas>
+    <div id="shade"></div>
+    <div id="damage"></div>
+    <div id="loading">
+      <strong>LOW <em>TIDE</em></strong
+      ><span>Loading Port Azure…</span>
+    </div>
+    <main id="play" hidden>
+      <button id="mission" type="button" aria-label="Open story and map">
+        <span id="mission-symbol" class="diamond"></span>
+        <span class="mission-copy"
+          ><small id="chapter"></small><strong id="title"></strong><span id="goal"></span
+        ></span>
+      </button>
+      <div id="upper-right">
+        <div class="stats">
+          <div id="stars" aria-label="Patrol level"></div>
+          <span id="cash"></span>
+        </div>
+        <button
+          id="sound"
+          type="button"
+          class="square"
+          aria-label="Mute sound"
+          title="Sound (V)"
+        ></button>
+        <button
+          id="pause"
+          type="button"
+          class="square"
+          aria-label="Pause and controls"
+          title="Pause (Esc)"
+        ></button>
+      </div>
+      <div id="waypoint"><span class="diamond" id="way-symbol"></span><b id="meters"></b></div>
+      <div id="enemy-tags"></div>
+      <div id="scope" hidden aria-hidden="true">
+        <i></i><b></b><span>LONGWAVE &nbsp; / &nbsp; 2.5×</span>
+      </div>
+      <div id="reticle"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="reload" hidden></div>
+      <div id="lower-left">
+        <div id="location"></div>
+        <button id="minimap" type="button" aria-label="View city map" title="Map (M)">
+          <canvas id="radar" width="384" height="384"></canvas>
+        </button>
+        <div class="meters">
+          <span id="hp-icon"></span>
+          <div class="bar"><i id="health"></i></div>
+          <span id="armor-icon"></span>
+          <div class="bar"><i id="armor"></i></div>
+        </div>
+      </div>
+      <div id="lower-middle">
+        <button id="interact" type="button" hidden><kbd>E</kbd><span id="context"></span></button>
+        <div id="hints"></div>
+      </div>
+      <div id="lower-right">
+        <div id="gun-panel">
+          <div class="gun-line">
+            <span id="gun"></span><span id="mag"></span><span class="divider">/</span
+            ><span id="stock"></span>
+          </div>
+          <div id="gun-desc"></div>
+          <div id="slots" aria-label="Choose weapon"></div>
+        </div>
+        <div id="speed-panel" hidden>
+          <div><strong id="speed"></strong><small>KM/H</small></div>
+          <span id="car-name"></span>
+          <div class="bar"><i id="condition"></i></div>
+        </div>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="mobile">
+        <div id="pad"><span></span></div>
+        <button id="aim" type="button" aria-label="Aim"></button>
+        <button id="fire" type="button" aria-label="Fire"></button>
+        <button id="touch-reload" type="button" aria-label="Reload"></button>
+        <button id="jump" type="button" aria-label="Jump or brake"></button>
+      </div>
+    </main>
+    <section id="overlay" hidden>
+      <article id="menu" class="glass" hidden>
+        <div class="menu-top">
+          <header>
+            <small>PORT AZURE &nbsp; / &nbsp; PAUSED</small>
+            <h1>LOW <em>TIDE</em></h1>
+          </header>
+          <button type="button" class="gold" id="resume">Resume <span>▶</span></button>
+        </div>
+        <div class="menu-grid">
+          <div class="map-section">
+            <canvas id="map" width="640" height="544" aria-label="City map"></canvas>
+            <div id="legend"></div>
+          </div>
+          <div class="journal">
+            <small id="journal-chapter"></small>
+            <h2 id="journal-title"></h2>
+            <p id="brief"></p>
+            <div id="current-goal"></div>
+            <h3>Controls</h3>
+            <div id="controls"></div>
+            <p id="touch-help">
+              Drag to look. Move with the left stick. Tap the weapon to switch. Hold the crosshair to
+              aim, then press fire. In a car, push the stick up to accelerate and down to reverse.
+            </p>
+          </div>
+        </div>
+        <div class="options">
+          <button type="button" id="quality"></button><button type="button" id="audio"></button
+          ><button type="button" id="restart">Retry checkpoint</button
+          ><button type="button" id="new-game">New game</button>
+        </div>
+        <div id="confirm" hidden>
+          <span id="confirm-text"></span><button type="button" id="yes" class="gold">Confirm</button
+          ><button type="button" id="no">Back</button>
+        </div>
+      </article>
+      <article id="dialog" class="glass" hidden>
+        <div id="radio-line">
+          <span id="radio-icon"></span><span id="speaker"></span><small id="line-count"></small>
+        </div>
+        <div id="message">
+          <canvas id="portrait" width="32" height="32" aria-hidden="true" hidden></canvas>
+          <p id="dialog-text" aria-live="polite"></p>
+        </div>
+        <div id="actions"></div>
+      </article>
+    </section>
+    <noscript>Enable JavaScript to play Low Tide.</noscript>
+    <script type="module" src="./src/main.js"></script>
+    <!-- LICENSES -->
+  </body>
+</html>

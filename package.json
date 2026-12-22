@@ -1,0 +1,20 @@
+{
+  "name": "low-tide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An original, single-file voxel crime adventure set in Port Azure.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js --serve",
+    "start": "npm run dev",
+    "test": "node --test",
+    "check": "prettier --check src scripts test index.html"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "esbuild": "0.28.2",
+    "prettier": "^3.6.2"
+  }
+}
